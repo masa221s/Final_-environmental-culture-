@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة على الوحدة الخامسة _تلوث الهواء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --accent-blue: #1d4ed8;
+            --background-blue: #eff6ff;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --green: #10b981;
+            --light-green: #34d399;
+            --red: #ef4444;
+            --light-red: #f87171;
+            --gray: #4b5563;
+            --light-gray: #e5e7eb;
+            --dark-gray: #1f2937;
+            --shadow: rgba(30, 58, 138, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .timer-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            min-width: 250px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timer-icon {
+            font-size: 28px;
+        }
+        
+        .timer-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .timer {
+            font-size: 32px;
+            font-weight: 700;
+            direction: ltr;
+            font-family: monospace;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 8px;
+            min-width: 140px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .start-btn {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .start-btn:hover {
+            background-color: var(--background-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            padding: 20px 30px;
+            background-color: var(--background-blue);
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-blue) 0%, var(--secondary-blue) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .progress-text {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 18px;
+            white-space: nowrap;
+        }
+        
+        /* Main Content - All Questions */
+        main {
+            padding: 30px;
+        }
+        
+        .questions-container {
+            margin-bottom: 40px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .questions-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb {
+            background: var(--light-blue);
+            border-radius: 4px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-blue);
+        }
+        
+        .question-item {
+            background-color: var(--off-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .question-item:hover {
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.08);
+            border-color: var(--light-blue);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
+        }
+        
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            flex-grow: 1;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.6;
+            padding-right: 10px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            background-color: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            border-color: var(--light-blue);
+            background-color: var(--background-blue);
+        }
+        
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--off-white);
+            border-radius: 50%;
+            font-weight: 700;
+            color: var(--gray);
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .option.correct {
+            background-color: rgba(16, 185, 129, 0.08);
+            border-color: var(--green);
+        }
+        
+        .option.correct .option-letter {
+            background-color: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+        
+        .option.incorrect {
+            background-color: rgba(239, 68, 68, 0.08);
+            border-color: var(--red);
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) {
+            border-color: var(--secondary-blue);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) .option-letter {
+            background-color: var(--secondary-blue);
+            color: white;
+            border-color: var(--secondary-blue);
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        
+        /* Statistics Section */
+        .stats-section {
+            background-color: var(--background-blue);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-blue);
+        }
+        
+        .stats-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-correct .stat-value {
+            color: var(--green);
+        }
+        
+        .stat-incorrect .stat-value {
+            color: var(--red);
+        }
+        
+        .stat-remaining .stat-value {
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Result Section */
+        .result-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%);
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+            border: 1px solid var(--light-blue);
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .result-score {
+            font-size: 60px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-details {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .result-time {
+            font-size: 18px;
+            background-color: var(--off-white);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(30, 58, 138, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .signature {
+            font-family: 'Noto Sans Arabic', cursive;
+            font-size: 22px;
+            margin-top: 5px;
+            font-weight: 600;
+            color: var(--light-blue);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timer-container {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>أسئلة على الوحدة الخامسة</h1>
+                    <div class="subtitle">مادة الثقافة البيئية_تلوث الهواء</div>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="timer-text">الوقت المستغرق</div>
+                        <div class="timer" id="timer">00:00:00</div>
+                    </div>
+                </div>
+            </div>
+            <button class="start-btn" id="start-btn">
+                <i class="fas fa-play"></i>
+                <span>بدء الامتحان</span>
+            </button>
+        </header>
+        
+        <section class="progress-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0% مكتمل</div>
+            </div>
+        </section>
+        
+        <main>
+            <div class="questions-container" id="questions-container">
+                <!-- All questions will be generated here by JavaScript -->
+            </div>
+            
+            <div class="stats-section">
+                <div class="stats-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>إحصائيات الاختبار</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box stat-correct">
+                        <div class="stat-value" id="correct-count">0</div>
+                        <div class="stat-label">إجابة صحيحة</div>
+                    </div>
+                    <div class="stat-box stat-incorrect">
+                        <div class="stat-value" id="incorrect-count">0</div>
+                        <div class="stat-label">إجابة خاطئة</div>
+                    </div>
+                    <div class="stat-box stat-remaining">
+                        <div class="stat-value" id="remaining-count">100</div>
+                        <div class="stat-label">أسئلة متبقية</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section" id="result-section">
+                <div class="result-title">نتيجة الاختبار</div>
+                <div class="result-score" id="final-score">0%</div>
+                <div class="result-details" id="result-details"></div>
+                <div class="result-time" id="result-time"></div>
+                <button class="restart-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i>
+                    <span>إعادة الاختبار</span>
+                </button>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-text">تم تصميمه بواسطة</div>
+            <div class="signature">ماسه المحاسنة</div>
+        </footer>
+    </div>
+
+    <script>
+        // Questions data - All 100 questions for Unit 6 (Cultural Movement in Jordan)
+        const questionsData = [
+            {
+                id: 1,
+                question: "ما الذي يميز الأرض عن كواكب المجموعة الشمسية مما جعل الحياة ممكنة؟",
+                options: ["المجال المغناطيسي القوي", "الغلاف المائي الواسع", "الغلاف الجوي القادر على جعل الحياة ممكنة", "القمر الكبير"],
+                correctAnswer: 2
+            },
+            {
+                id: 2,
+                question: "مما تكوّن الغلاف الجوي للأرض في بدايته؟",
+                options: ["بخار الماء وثاني أكسيد الكربون", "الهيدروجين والهيليوم", "النيتروجين والأكسجين", "الأرجون والميثان"],
+                correctAnswer: 1
+            },
+            {
+                id: 3,
+                question: "ما المصدر الذي أضاف غازات جديدة للغلاف الجوي للأرض القديمة؟",
+                options: ["النيازك", "النشاط البركاني", "التمثيل الضوئي", "التحلل الإشعاعي"],
+                correctAnswer: 1
+            },
+            {
+                id: 4,
+                question: "كيف تكون الأكسجين الحر في الغلاف الجوي قديمًا؟",
+                options: ["عبر التحلل الإشعاعي للصخور", "بمساعدة الأشعة فوق البنفسجية وعملية التمثيل الكيميائي", "من انبعاثات البراكين فقط", "نتيجة تبخر المحيطات"],
+                correctAnswer: 1
+            },
+            {
+                id: 5,
+                question: "متى أصبح الغلاف الجوي مؤكسدًا (به فائض من الأكسجين)؟",
+                options: ["قبل 3500 مليون سنة", "قبل 1800 مليون سنة", "قبل 1000 مليون سنة", "قبل 500 مليون سنة"],
+                correctAnswer: 1
+            },
+            {
+                id: 6,
+                question: "ما نسبة غاز النيتروجين في الغلاف الجوي الحالي؟",
+                options: ["21%", "78%", "0.9%", "0.03%"],
+                correctAnswer: 1
+            },
+            {
+                id: 7,
+                question: "ما هي الطبقة الجوية التي تلامس سطح الأرض وتحوي 75% من كتلة الهواء؟",
+                options: ["الستراتوسفير", "الميزوسفير", "التروبوسفير", "الثيرموسفير"],
+                correctAnswer: 2
+            },
+            {
+                id: 8,
+                question: "ما الذي يميز طبقة الستراتوسفير؟",
+                options: ["انخفاض درجة الحرارة مع الارتفاع", "حركة هواء شديدة وتكوين السحب", "وجود طبقة الأوزون وثبات ثم ارتفاع الحرارة", "تأين الغازات بسبب الأشعة الكونية"],
+                correctAnswer: 2
+            },
+            {
+                id: 9,
+                question: "في أي طبقة تحدث معظم الظواهر الجوية؟",
+                options: ["الميزوسفير", "الثيرموسفير", "التروبوسفير", "الستراتوسفير"],
+                correctAnswer: 2
+            },
+            {
+                id: 10,
+                question: "ما سبب ارتفاع الحرارة في الستراتوسفير؟",
+                options: ["الاحتكاك مع الرياح الشمسية", "امتصاص الأشعة تحت الحمراء", "امتصاص الأشعة فوق البنفسجية لتشكيل الأوزون", "النشاط البركاني"],
+                correctAnswer: 2
+            },
+            {
+                id: 11,
+                question: "ما الخاصية الرئيسية للطبقة المتأينة (الإيونوسفير)؟",
+                options: ["انخفاض شديد في الحرارة", "تأين الغازات بسبب أشعة عالية الطاقة", "تركيز عالٍ للأوزون", "احتواؤها على معظم بخار الماء"],
+                correctAnswer: 1
+            },
+            {
+                id: 12,
+                question: "ما هي الملوثات الأولية؟",
+                options: ["مواد تنتج من تفاعل ملوثات أخرى", "مواد تخرج إلى الهواء مباشرة من مصدر التلوث", "مواد غير ضارة تتحول إلى خطرة", "مواد تنبعث فقط من البراكين"],
+                correctAnswer: 1
+            },
+            {
+                id: 13,
+                question: "ما هي الملوثات الثانوية؟",
+                options: ["مواد تنتج مباشرة من عوادم السيارات", "مواد تنتج من تفاعل الملوثات الأولية بمساعدة الأشعة فوق البنفسجية", "مواد طبيعية مثل غازات البراكين", "مواد صلبة معلقة في الهواء"],
+                correctAnswer: 1
+            },
+            {
+                id: 14,
+                question: "ما الغاز الناتج عن الاحتراق غير الكامل للوقود وهو غاز خانق؟",
+                options: ["ثاني أكسيد الكربون", "الميثان", "أول أكسيد الكربون", "ثاني أكسيد الكبريت"],
+                correctAnswer: 2
+            },
+            {
+                id: 15,
+                question: "ما المصدر الرئيسي لثاني أكسيد الكربون في الجو؟",
+                options: ["تنفس الكائنات الحية", "البراكين", "تحلل المواد العضوية", "الصناعة فقط"],
+                correctAnswer: 0
+            },
+            {
+                id: 16,
+                question: "كيف يصل الكبريت إلى الجو بشكل رئيسي بالإضافة إلى البراكين؟",
+                options: ["من تنفس الحيوانات", "من حرق الوقود الأحفوري وتكرير البترول", "من عملية التمثيل الضوئي", "من تبخر مياه البحر"],
+                correctAnswer: 1
+            },
+            {
+                id: 17,
+                question: "ما الغاز الذي يتكون عند حرق الوقود ويتأكسد ليكون ثاني أكسيد النيتروجين البني؟",
+                options: ["أكسيد النيتريك (NO)", "الأمونيا (NH3)", "النيتروجين الجزيئي (N2)", "أكسيد النيتروز (N2O)"],
+                correctAnswer: 0
+            },
+            {
+                id: 18,
+                question: "أي فلز يسبب التخلف العقلي للأطفال عند تراكمه في الجسم؟",
+                options: ["الزئبق", "الكادميوم", "الرصاص", "الزرنيخ"],
+                correctAnswer: 2
+            },
+            {
+                id: 19,
+                question: "ما المواد المسؤولة عن تأكل طبقة الأوزون؟",
+                options: ["أكاسيد النيتروجين", "مركبات الكلوروفلوروكربون (CFCs)", "ثاني أكسيد الكبريت", "المواد العضوية الطيارة"],
+                correctAnswer: 1
+            },
+            {
+                id: 20,
+                question: "ما هي المواد المعلقة في الهواء التي ينتجها الإنسان بأكثر من 100 مليون طن سنويًا؟",
+                options: ["الغبار والدخان وجزيئات اللقاح", "الغازات الدفيئة", "بخار الماء", "الأشعة فوق البنفسجية"],
+                correctAnswer: 0
+            },
+            {
+                id: 21,
+                question: "أي من المواد العضوية الطيارة تنتجها النباتات بكثرة؟",
+                options: ["البنزين والتولوين", "الإيزوبرين والتربين", "الكلوروفورم", "الميثان فقط"],
+                correctAnswer: 1
+            },
+            {
+                id: 22,
+                question: "ما هو الضبخن الكيميائي الضوئي؟",
+                options: ["ضباب يتكون في المناطق الباردة", "خليط من الضباب والدخان ينتج من تفاعل ملوثات بمساعدة الأشعة فوق البنفسجية", "تلوث ناتج عن البراكين", "غازات سامة تنبعث من المصانع مباشرة"],
+                correctAnswer: 1
+            },
+            {
+                id: 23,
+                question: "أين يحدث ضبخن لوس أنجلوس؟",
+                options: ["في المدن الباردة الماطرة", "في المدن الكبرى ذات المناخ الجاف الحار والهواء الساكن", "في المناطق القطبية", "بالقرب من البراكين النشطة"],
+                correctAnswer: 1
+            },
+            {
+                id: 24,
+                question: "ما هو المطر الحمضي؟",
+                options: ["مطر يحتوي على مواد عضوية", "مطر أو ثلج يحتوي على أحماض ناتجة عن اتحاد أكاسيد الكبريت والنتروجين مع الماء", "مطر ذو حموضة طبيعية", "مطر ناتج عن تبخر المياه المالحة"],
+                correctAnswer: 1
+            },
+            {
+                id: 25,
+                question: "ما الرقم الهيدروجيني للمطر الحمضي الشديد؟",
+                options: ["أعلى من 7", "حوالي 5.7", "أقل من 4 وأحيانًا أقل كثيرًا", "حوالي 8"],
+                correctAnswer: 2
+            },
+            {
+                id: 26,
+                question: "ما الفكرة الرئيسية في معالجة تلوث الهواء؟",
+                options: ["التخلص من الملوث بعد انتشاره", "التخلص منه قبل أو أثناء خروجه من المصدر", "الاعتماد على المصادر الطبيعية", "نقل المصانع خارج المدن"],
+                correctAnswer: 1
+            },
+            {
+                id: 27,
+                question: "ما إحدى طرق التعامل مع الكبريت في الفحم الحجري؟",
+                options: ["زيادة استخدام الفحم دون معالجة", "خلط الفحم بالحجر الجيري", "تخزين الكبريت في البحار", "تحويله إلى مواد مشعة"],
+                correctAnswer: 1
+            },
+            {
+                id: 28,
+                question: "ما هي طريقة 'الحرق المرحلي' للسيطرة على أكاسيد النيتروجين؟",
+                options: ["الحرق في درجات حرارة منخفضة فقط", "الحرق أولاً في جو فقير بالأكسجين ثم في جو غني بالأكسجين", "الحرق في جو غني بالأكسجين فقط", "الحرق بدون هواء"],
+                correctAnswer: 1
+            },
+            {
+                id: 29,
+                question: "ما إحدى الطرق المباشرة لتقليل المواد المعلقة من المصانع؟",
+                options: ["استخدام وقود خالٍ من الكبريت", "وضع مرشحات على المداخن", "رش المياه في الهواء", "زيادة ارتفاع المداخن"],
+                correctAnswer: 1
+            },
+            {
+                id: 30,
+                question: "أين يوجد أعلى تركيز لطبقة الأوزون؟",
+                options: ["عند سطح الأرض", "على ارتفاع 30 كم", "في التروبوسفير", "في الميزوسفير"],
+                correctAnswer: 1
+            },
+            {
+                id: 31,
+                question: "ما الدور الرئيسي لطبقة الأوزون؟",
+                options: ["تسخين الغلاف الجوي السفلي", "امتصاص الأشعة تحت الحمراء", "امتصاص أكثر من 99% من الأشعة فوق البنفسجية", "تكوين المطر الحمضي"],
+                correctAnswer: 2
+            },
+            {
+                id: 32,
+                question: "متى اكتشف تأكل طبقة الأوزون فوق القطب الجنوبي؟",
+                options: ["1970", "1985", "1995", "2000"],
+                correctAnswer: 1
+            },
+            {
+                id: 33,
+                question: "ما المادة التي كانت تنتج 320,000 طن سنويًا قبل 1990 وتؤثر في الأوزون؟",
+                options: ["ثاني أكسيد الكربون", "مركبات CFCs", "الميثان", "أكاسيد النيتروجين"],
+                correctAnswer: 1
+            },
+            {
+                id: 34,
+                question: "كيف تؤثر مركبات CFCs على الأوزون في القطب الجنوبي؟",
+                options: ["تتفاعل مباشرة مع الأوزون", "تتحرر ذرات الكلور منها فتهاجم الأوزون", "تزيد حرارة الستراتوسفير", "تمتص الأوزون"],
+                correctAnswer: 1
+            },
+            {
+                id: 35,
+                question: "أي مرض ينتج عن تأكل طبقة الأوزون؟",
+                options: ["سرطان الجلد", "أمراض القلب", "السكري", "التهاب المفاصل"],
+                correctAnswer: 0
+            },
+            {
+                id: 36,
+                question: "ما المقصود بظاهرة الدفيئة؟",
+                options: ["تبريد الغلاف الجوي", "احتباس الحرارة في الغلاف الجوي", "زيادة الأكسجين في الجو", "تحويل الأشعة فوق البنفسجية إلى حرارة"],
+                correctAnswer: 1
+            },
+            {
+                id: 37,
+                question: "أي غاز ليس من غازات الدفيئة الرئيسية؟",
+                options: ["ثاني أكسيد الكربون", "الأكسجين", "الميثان", "أكسيد النيتروز"],
+                correctAnswer: 1
+            },
+            {
+                id: 38,
+                question: "ما نسبة تركيز CO2 في الجو قبل الثورة الصناعية؟",
+                options: ["280 جزء في المليون", "350 جزء في المليون", "400 جزء في المليون", "450 جزء في المليون"],
+                correctAnswer: 0
+            },
+            {
+                id: 39,
+                question: "ما المصدر الأكبر لانبعاثات CO2 البشرية؟",
+                options: ["تنفس الكائنات الحية", "حرق الوقود الأحفوري", "تحلل المواد العضوية", "البراكين"],
+                correctAnswer: 1
+            },
+            {
+                id: 40,
+                question: "ما الغاز الذي قدرته على حبس الحرارة تساوي 20 ضعف CO2؟",
+                options: ["أكسيد النيتروز", "الميثان", "CFCs", "بخار الماء"],
+                correctAnswer: 1
+            },
+            {
+                id: 41,
+                question: "لماذا لا يعتبر بخار الماء ملوثًا؟",
+                options: ["لأنه لا يمتص الأشعة تحت الحمراء", "لأنه مصدر للمطر المرغوب فيه", "لأنه يضر بطبقة الأوزون", "لأنه يقلل حرارة الأرض"],
+                correctAnswer: 1
+            },
+            {
+                id: 42,
+                question: "ما أحد تأثيرات احترار جو الأرض؟",
+                options: ["انخفاض مستوى سطح البحر", "ذوبان الجليد وارتفاع سطح البحر", "زيادة انتظام الأمطار في كل مكان", "تقليل بخار الماء"],
+                correctAnswer: 1
+            },
+            {
+                id: 43,
+                question: "ما الدور الرئيسي للأوزون في الحماية من الإشعاع؟",
+                options: ["امتصاص الأشعة السينية", "امتصاص الأشعة تحت الحمراء", "امتصاص الأشعة فوق البنفسجية", "امتصاص الأشعة الكونية"],
+                correctAnswer: 2
+            },
+            {
+                id: 44,
+                question: "ما المقصود بالنشاط الإشعاعي؟",
+                options: ["انبعاث الحرارة من الصخور", "التحلل التلقائي للعناصر المشعة مع انبعاث أشعة", "تفاعل كيميائي عادي", "توليد الكهرباء"],
+                correctAnswer: 1
+            },
+            {
+                id: 45,
+                question: "أي عنصر يذكر كمثال للتحلل الإشعاعي الطبيعي؟",
+                options: ["الرصاص", "البورانيوم-238", "الكربون-14", "الهيليوم"],
+                correctAnswer: 1
+            },
+            {
+                id: 46,
+                question: "أي أشعة لها أعلى قدرة اختراق؟",
+                options: ["أشعة ألفا", "أشعة بيتا", "أشعة غاما", "الأشعة تحت الحمراء"],
+                correctAnswer: 2
+            },
+            {
+                id: 47,
+                question: "ما وحدة قياس جرعة الإشعاع الممتصة (rad)؟",
+                options: ["0.01 جول/كغم", "1 جول/كغم", "100 جول/كغم", "0.001 جول/كغم"],
+                correctAnswer: 0
+            },
+            {
+                id: 48,
+                question: "كيف تؤثر الأشعة المؤينة على الخلايا؟",
+                options: ["تزيد حرارتها", "تسبب تأينًا يغير التركيب الكيميائي", "تحفز نمو الخلايا", "تقتل البكتيريا فقط"],
+                correctAnswer: 1
+            },
+            {
+                id: 49,
+                question: "ما الجرعة الإشعاعية التي تسبب الموت في بضع ساعات؟",
+                options: ["1000 ريم", "10000 ريم", "100 ريم", "10 ريم"],
+                correctAnswer: 1
+            },
+            {
+                id: 50,
+                question: "ما مثال التلوث الإشعاعي من المفاعلات؟",
+                options: ["فوكوشيما", "تشيرنوبيل", "ثري مايل آيلاند", "هيروشيما"],
+                correctAnswer: 1
+            },
+            {
+                id: 51,
+                question: "لماذا يعتبر التلوث الإشعاعي أخطر؟",
+                options: ["يمكن التخلص منه بسرعة", "أثره يبقى لملايين السنين", "يسبب ضررًا مؤقتًا", "يصدر روائح"],
+                correctAnswer: 1
+            },
+            {
+                id: 52,
+                question: "إلى أي نوعين تصنف النفايات المشعة؟",
+                options: ["صلبة وسائلة", "طبيعية وصناعية", "متخفضة الإشعاع وعالية الخطورة", "عضوية وغير عضوية"],
+                correctAnswer: 2
+            },
+            {
+                id: 53,
+                question: "ما إحدى خصائص الموقع الدائم للنفايات المشعة؟",
+                options: ["قريب من التجمعات السكانية", "صخور نارية خالية من الصدوع", "في مناطق زلزالية", "على سطح الأرض"],
+                correctAnswer: 1
+            },
+            {
+                id: 54,
+                question: "ما الغاز الناتج عن تحلل الراديوم؟",
+                options: ["الرادون-222", "البورانيوم-238", "الرصاص-210", "الزينون"],
+                correctAnswer: 0
+            },
+            {
+                id: 55,
+                question: "ما المرض الرئيسي المرتبط بالرادون؟",
+                options: ["سرطان الجلد", "سرطان الرئة", "سرطان الدم", "أمراض القلب"],
+                correctAnswer: 1
+            },
+            {
+                id: 56,
+                question: "في الأردن، أين يكثر خطر الرادون؟",
+                options: ["المناطق الساحلية", "مناطق صخور الفوسفات", "المناطق الصحراوية", "مناطق البحر الميت"],
+                correctAnswer: 1
+            },
+            {
+                id: 57,
+                question: "ما أفضل وقاية من الرادون في المنازل؟",
+                options: ["إغلاق النوافذ", "تهوية الأقبية بانتظام", "استخدام أجهزة تنقية", "العيش في الأدوار العليا"],
+                correctAnswer: 1
+            },
+            {
+                id: 58,
+                question: "ما هو البورانيوم المستنفد؟",
+                options: ["بورانيوم مخصب", "البورانيوم المتبقي بعد استخلاص U-235", "بورانيوم مشع بنسبة 100%", "وقود نووي جديد"],
+                correctAnswer: 1
+            },
+            {
+                id: 59,
+                question: "ما الاستخدام الرئيسي للبورانيوم المستنفد؟",
+                options: ["وقود للمفاعلات", "صناعة ذخيرة عسكرية", "أجهزة طبية", "توليد الكهرباء"],
+                correctAnswer: 1
+            },
+            {
+                id: 60,
+                question: "كيف يتعرض الجنود للبورانيوم المستنفد؟",
+                options: ["شرب الماء الملوث", "استنشاق غبار مشع بعد انفجار القذيفة", "التعرض للشمس", "تناول طعام طبيعي"],
+                correctAnswer: 1
+            },
+            {
+                id: 61,
+                question: "كيف يعرّف التلوث بالضجيج؟",
+                options: ["أي صوت مسموع", "أي صوت غير مرغوب أو مؤثر في السمع", "أصوات طبيعية فقط", "أصوات عالية التردد"],
+                correctAnswer: 1
+            },
+            {
+                id: 62,
+                question: "ما المدى السمعي للإنسان؟",
+                options: ["1-100 هرتز", "16-20000 هرتز", "1000-100000 هرتز", "0.1-10 هرتز"],
+                correctAnswer: 1
+            },
+            {
+                id: 63,
+                question: "ما وحدة قياس شدة الصوت؟",
+                options: ["الهرتز", "الديسيبل", "الواط", "الجول"],
+                correctAnswer: 1
+            },
+            {
+                id: 64,
+                question: "إذا زادت شدة الصوت 10 ديسبل، فكم تزيد الشدة الفعلية؟",
+                options: ["مرتين", "10 مرات", "100 مرة", "1000 مرة"],
+                correctAnswer: 1
+            },
+            {
+                id: 65,
+                question: "ما الحد المسموح للصوت في أماكن العمل لـ 8 ساعات؟",
+                options: ["60 ديسبل", "85 ديسبل", "100 ديسبل", "120 ديسبل"],
+                correctAnswer: 1
+            },
+            {
+                id: 66,
+                question: "ماذا يحدث للأذن عند التعرض لصوت فوق 90 ديسبل لمدة طويلة؟",
+                options: ["تتحسن حاسة السمع", "تتشوه الأغشية وقد يفقد السمع", "لا يتأثر", "تزيد الحساسية"],
+                correctAnswer: 1
+            },
+            {
+                id: 67,
+                question: "ما إحدى طرق الوقاية من الضجيج؟",
+                options: ["التعرض المتعمد للأصوات العالية", "استخدام سدادات أذن", "البقاء قرب مصادر الضجيج", "زيادة حجم الموسيقى"],
+                correctAnswer: 1
+            },
+            {
+                id: 68,
+                question: "ما المقصود بالتلوث الضوئي؟",
+                options: ["انعدام الإضاءة", "وهج ضوئي يخفي النجوم", "استخدام مصابيح موفرة", "إضاءة طبيعية"],
+                correctAnswer: 1
+            },
+            {
+                id: 69,
+                question: "ما أحد أسباب التلوث الضوئي؟",
+                options: ["إرسال نور المصابيح فوق الأفق", "استخدام مصابيح شمسية", "انخفاض عدد المصابيح", "توجيه الضوء نحو الأرض"],
+                correctAnswer: 0
+            },
+            {
+                id: 70,
+                question: "أي مصباح هو الأفضل من حيث استهلاك الطاقة؟",
+                options: ["المصابيج العادية", "مصباح الصوديوم متخفض الضغط", "مصباح بخار الزئبق", "مصباح الصوديوم عالي الضغط"],
+                correctAnswer: 1
+            },
+            {
+                id: 71,
+                question: "ما اسم الحد الفاصل بين التروبوسفير والستراتوسفير؟",
+                options: ["التروبوبوز", "الستراتوبوز", "الميزوبوز", "الإيونوبوز"],
+                correctAnswer: 0
+            },
+            {
+                id: 72,
+                question: "ما نسبة الآرغون في الهواء؟",
+                options: ["0.934%", "0.03%", "0.00182%", "0.00052%"],
+                correctAnswer: 0
+            },
+            {
+                id: 73,
+                question: "ما الذي يميز طبقة الميزوسفير؟",
+                options: ["ارتفاع الحرارة مع الارتفاع", "انخفاض الحرارة إلى -90°C", "تحتوي على الأوزون", "هواء كثيف"],
+                correctAnswer: 1
+            },
+            {
+                id: 74,
+                question: "ما المصدر الطبيعي الرئيسي للميثان؟",
+                options: ["عوادم السيارات", "تحلل المواد العضوية في المستنقعات", "حرق الفحم", "البراكين"],
+                correctAnswer: 1
+            },
+            {
+                id: 75,
+                question: "ما المركب الذي يرمز له PAN؟",
+                options: ["نترات البيروكسي أسيتيل", "ثاني أكسيد النيتروجين", "الأوزون", "ثاني أكسيد الكبريت"],
+                correctAnswer: 0
+            },
+            {
+                id: 76,
+                question: "ما الفرق بين ضبخن لوس أنجلوس ولندن؟",
+                options: ["ضبخن لندن كيميائي ضوئي", "ضبخن لوس أنجلوس كيميائي ضوئي في جو جاف حار", "لا فرق", "ضبخن لندن في الصيف فقط"],
+                correctAnswer: 1
+            },
+            {
+                id: 77,
+                question: "ما نسبة مساهمة الميثان في تأثير الدفيئة؟",
+                options: ["50%", "18%", "65%", "14%"],
+                correctAnswer: 1
+            },
+            {
+                id: 78,
+                question: "ما نسبة مساهمة CFCs في تسخين الأرض؟",
+                options: ["50%", "14%", "6%", "20%"],
+                correctAnswer: 1
+            },
+            {
+                id: 79,
+                question: "ما عمر النصف للرادون-222？",
+                options: ["3.8 أيام", "4500 مليون سنة", "1600 سنة", "24 ساعة"],
+                correctAnswer: 0
+            },
+            {
+                id: 80,
+                question: "ما العمر النصفي للبورانيوم المستنفد؟",
+                options: ["3.8 أيام", "4500 مليون سنة", "700 مليون سنة", "1000 سنة"],
+                correctAnswer: 1
+            },
+            {
+                id: 81,
+                question: "ما طبيعة مقياس الديسيبل؟",
+                options: ["خطي", "لوغاريتمي", "أسي", "ثابت"],
+                correctAnswer: 1
+            },
+            {
+                id: 82,
+                question: "أي مصدر ينتج 120 ديسبل？",
+                options: ["محادثة عادية", "إقلاع طائرة نفاثة", "همس", "حركة أوراق"],
+                correctAnswer: 1
+            },
+            {
+                id: 83,
+                question: "ما تأثير التعرض لـ 100 ديسبل لمدة ساعتين؟",
+                options: ["لا تأثير", "تخريب في السمع", "تحسن السمع", "ألم فوري"],
+                correctAnswer: 1
+            },
+            {
+                id: 84,
+                question: "أي عامل مساعد يستخدم لإزالة أكاسيد النيتروجين？",
+                options: ["حديد", "بلاتين-بلاديوم", "نحاس", "ألومنيوم"],
+                correctAnswer: 1
+            },
+            {
+                id: 85,
+                question: "ما إحدى مشكلات خلط الفحم بالحجر الجيري？",
+                options: ["تزيد كفاءة الاحتراق", "تقلل فعالية الاحتراق وتزيد الرماد", "تنتج غازات أكثر سمية", "تحتاج طاقة أقل"],
+                correctAnswer: 1
+            },
+            {
+                id: 86,
+                question: "ماذا ينتج عن تفاعل كلور مع أوزون？",
+                options: ["مزيد من الأوزون", "أكسجين وأول أكسيد الكلور", "ثاني أكسيد الكربون", "ماء"],
+                correctAnswer: 1
+            },
+            {
+                id: 87,
+                question: "أي تفاعل يصف تكوين الأوزون？",
+                options: ["O2 + UV → O + O ; ثم O + O2 → O3", "CO2 + H2O → H2CO3", "SO2 + H2O → H2SO4", "NO2 + UV → NO + O"],
+                correctAnswer: 0
+            },
+            {
+                id: 88,
+                question: "ما المادة التي ينتجها الإنسان بأكثر من 100 مليون طن سنويًا؟",
+                options: ["VOCs", "Particulate matter", "أكاسيد النيتروجين", "CFCs"],
+                correctAnswer: 1
+            },
+            {
+                id: 89,
+                question: "ما المصدر البشري الرئيسي لـ VOCs في المدن؟",
+                options: ["نباتات", "مستنقعات", "صناعات كيميائية ومصافي بترول", "براكين"],
+                correctAnswer: 2
+            },
+            {
+                id: 90,
+                question: "ما اسم الحد بين الستراتوسفير والميزوسفير؟",
+                options: ["تروبوبوز", "ستراتوبوز", "ميزوبوز", "إيونوبوز"],
+                correctAnswer: 1
+            },
+            {
+                id: 91,
+                question: "ما الغاز الناتج عن تحلل المواد العضوية في المستنقعات؟",
+                options: ["ثاني أكسيد الكبريت", "ميثان", "أول أكسيد الكربون", "رصاص"],
+                correctAnswer: 1
+            },
+            {
+                id: 92,
+                question: "كيف تساهم أكاسيد النيتروجين في المطر الحمضي؟",
+                options: ["تتحول إلى حمض نيتريك", "تتحول إلى حمض كبريتيك", "تمتص الأمطار", "تزيد قلوية المطر"],
+                correctAnswer: 0
+            },
+            {
+                id: 93,
+                question: "أي غاز له قدرة امتصاص 300 مرة قدرة CO2？",
+                options: ["ميثان", "أكسيد النيتروز", "بخار ماء", "CFCs"],
+                correctAnswer: 1
+            },
+            {
+                id: 94,
+                question: "ما مصدر الأشعة الكونية وفوق البنفسجية عالية الطاقة？",
+                options: ["من داخل الأرض", "من الشمس وخارج المجموعة الشمسية", "من مصانع", "من حرق وقود"],
+                correctAnswer: 1
+            },
+            {
+                id: 95,
+                question: "أي أشعة تتكون من نيوترونات？",
+                options: ["ألفا", "بيتا", "غاما", "نيوترون"],
+                correctAnswer: 3
+            },
+            {
+                id: 96,
+                question: "ما هو الهدف من اتفاقية كيوتو؟",
+                options: ["حماية طبقة الأوزون", "خفض انبعاثات غازات الدفيئة", "منع التلوث الإشعاعي", "حماية التنوع الحيوي"],
+                correctAnswer: 1
+            },
+            {
+                id: 97,
+                question: "ما هو تأثير 'ظاهرة الظل' في تلوث الهواء؟",
+                options: ["تقليل التلوث", "منع تهوية المناطق الحضرية", "زيادة نسبة الأكسجين", "تقليل الضباب الدخاني"],
+                correctAnswer: 1
+            },
+            {
+                id: 98,
+                question: "ما هي أكثر وسائل النقل تلويثًا للهواء؟",
+                options: ["القطارات الكهربائية", "السيارات التي تعمل بالبنزين", "الدراجات الهوائية", "الحافلات الكهربائية"],
+                correctAnswer: 1
+            },
+            {
+                id: 99,
+                question: "ما هي الطريقة الأكثر فعالية لتقليل تلوث الهواء في المدن؟",
+                options: ["زيادة استخدام السيارات الفردية", "تحسين وسائل النقل العام", "بناء المزيد من الطرق", "تقليل المساحات الخضراء"],
+                correctAnswer: 1
+            },
+            {
+                id: 100,
+                question: "ما هو الغاز الذي يساهم في تكوين الأمطار الحمضية ويسبب مشاكل في الجهاز التنفسي؟",
+                options: ["الأكسجين", "ثاني أكسيد الكبريت", "الهيدروجين", "النيتروجين"],
+                correctAnswer: 1
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Process questions: shuffle options and update correct answer index
+        const processedQuestions = questionsData.map(question => {
+            // Create array of options with their indices
+            const optionsWithIndices = question.options.map((option, index) => ({
+                text: option,
+                originalIndex: index
+            }));
+            
+            // Shuffle the options
+            const shuffledOptions = shuffleArray([...optionsWithIndices]);
+            
+            // Find new index of correct answer
+            const newCorrectIndex = shuffledOptions.findIndex(
+                option => option.originalIndex === question.correctAnswer
+            );
+            
+            // Extract just the text for the shuffled options
+            const shuffledOptionTexts = shuffledOptions.map(option => option.text);
+            
+            return {
+                id: question.id,
+                question: question.question,
+                options: shuffledOptionTexts,
+                correctAnswer: newCorrectIndex,
+                originalCorrectAnswer: question.correctAnswer
+            };
+        });
+
+        // DOM Elements
+        const timerElement = document.getElementById('timer');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const questionsContainer = document.getElementById('questions-container');
+        const correctCountElement = document.getElementById('correct-count');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+        const remainingCountElement = document.getElementById('remaining-count');
+        const resultSection = document.getElementById('result-section');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultDetailsElement = document.getElementById('result-details');
+        const resultTimeElement = document.getElementById('result-time');
+        const restartBtn = document.getElementById('restart-btn');
+        const startBtn = document.getElementById('start-btn');
+
+        // Quiz State
+        let userAnswers = new Array(processedQuestions.length).fill(null);
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let startTime = null;
+        let timerInterval = null;
+        let isQuizStarted = false;
+        let isQuizFinished = false;
+
+        // Timer Functions
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            if (!startTime) return;
+            
+            const currentTime = new Date();
+            const elapsedTime = new Date(currentTime - startTime);
+            
+            const hours = String(elapsedTime.getUTCHours()).padStart(2, '0');
+            const minutes = String(elapsedTime.getUTCMinutes()).padStart(2, '0');
+            const seconds = String(elapsedTime.getUTCSeconds()).padStart(2, '0');
+            
+            timerElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function getElapsedTime() {
+            if (!startTime) return { hours: 0, minutes: 0, seconds: 0 };
+            
+            const currentTime = new Date();
+            const elapsedTime = new Date(currentTime - startTime);
+            
+            const hours = elapsedTime.getUTCHours();
+            const minutes = elapsedTime.getUTCMinutes();
+            const seconds = elapsedTime.getUTCSeconds();
+            
+            return { hours, minutes, seconds };
+        }
+
+        // Quiz Functions
+        function renderAllQuestions() {
+            questionsContainer.innerHTML = '';
+            
+            processedQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-item';
+                questionElement.id = `question-${index}`;
+                
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optionIndex) => {
+                    const isSelected = userAnswers[index] === optionIndex;
+                    const isCorrect = optionIndex === question.correctAnswer;
+                    const isIncorrect = isSelected && !isCorrect;
+                    
+                    let optionClass = 'option';
+                    if (isSelected) {
+                        optionClass += ' selected';
+                        if (isCorrect) {
+                            optionClass += ' correct';
+                        } else if (isIncorrect) {
+                            optionClass += ' incorrect';
+                        }
+                    }
+                    
+                    if (isQuizStarted && userAnswers[index] !== null) {
+                        optionClass += ' disabled';
+                    }
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" data-index="${optionIndex}" data-question-index="${index}">
+                            <div class="option-letter">${optionLetters[optionIndex]}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+                });
+                
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${question.id}</div>
+                        <div class="question-title">السؤال ${question.id}</div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionElement);
+            });
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            updateProgress();
+        }
+
+        function handleOptionClick(event) {
+            if (!isQuizStarted || isQuizFinished) return;
+            
+            const optionElement = event.currentTarget;
+            const questionIndex = parseInt(optionElement.dataset.questionIndex);
+            const optionIndex = parseInt(optionElement.dataset.index);
+            
+            // If already answered this question, don't allow change
+            if (userAnswers[questionIndex] !== null) return;
+            
+            // Set the answer
+            userAnswers[questionIndex] = optionIndex;
+            
+            const question = processedQuestions[questionIndex];
+            const isCorrect = optionIndex === question.correctAnswer;
+            
+            // Update statistics
+            if (isCorrect) {
+                correctAnswers++;
+                correctCountElement.textContent = correctAnswers;
+            } else {
+                incorrectAnswers++;
+                incorrectCountElement.textContent = incorrectAnswers;
+            }
+            
+            // Update remaining
+            const remaining = processedQuestions.length - (correctAnswers + incorrectAnswers);
+            remainingCountElement.textContent = remaining;
+            
+            // Update UI for this question
+            updateQuestionUI(questionIndex);
+            
+            // Update progress
+            updateProgress();
+            
+            // Check if quiz is finished
+            if (userAnswers.every(answer => answer !== null)) {
+                finishQuiz();
+            }
+        }
+
+        function updateQuestionUI(questionIndex) {
+            const question = processedQuestions[questionIndex];
+            const questionElement = document.getElementById(`question-${questionIndex}`);
+            const optionElements = questionElement.querySelectorAll('.option');
+            
+            optionElements.forEach((optionElement, optionIndex) => {
+                const isSelected = userAnswers[questionIndex] === optionIndex;
+                const isCorrect = optionIndex === question.correctAnswer;
+                
+                optionElement.classList.remove('selected', 'correct', 'incorrect');
+                optionElement.classList.add('disabled');
+                
+                if (isSelected) {
+                    optionElement.classList.add('selected');
+                    if (isCorrect) {
+                        optionElement.classList.add('correct');
+                    } else {
+                        optionElement.classList.add('incorrect');
+                    }
+                }
+                
+                // Highlight correct answer if user was wrong
+                if (!isSelected && isCorrect && userAnswers[questionIndex] !== null) {
+                    optionElement.classList.add('correct');
+                }
+            });
+        }
+
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progressPercentage = (answeredCount / processedQuestions.length) * 100;
+            
+            progressFill.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${Math.round(progressPercentage)}% مكتمل`;
+        }
+
+        function startQuiz() {
+            if (isQuizStarted) return;
+            
+            isQuizStarted = true;
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-play"></i><span>الامتحان جارٍ</span>';
+            startBtn.style.opacity = '0.7';
+            startBtn.style.cursor = 'not-allowed';
+            
+            // Start timer
+            timerElement.textContent = '00:00:00';
+            startTimer();
+            
+            // Enable all options
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('disabled');
+            });
+        }
+
+        function finishQuiz() {
+            isQuizFinished = true;
+            stopTimer();
+            
+            // Calculate final score
+            const scorePercentage = Math.round((correctAnswers / processedQuestions.length) * 100);
+            finalScoreElement.textContent = `${scorePercentage}%`;
+            
+            // Set result details
+            resultDetailsElement.textContent = `أجبت بشكل صحيح على ${correctAnswers} من أصل ${processedQuestions.length} سؤال`;
+            
+            // Set elapsed time
+            const elapsed = getElapsedTime();
+            let timeText = "الوقت المستغرق: ";
+            if (elapsed.hours > 0) timeText += `${elapsed.hours} ساعة و `;
+            if (elapsed.minutes > 0) timeText += `${elapsed.minutes} دقيقة و `;
+            timeText += `${elapsed.seconds} ثانية`;
+            
+            resultTimeElement.textContent = timeText;
+            
+            // Show result section
+            resultSection.classList.add('show');
+            
+            // Scroll to result
+            setTimeout(() => {
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        function restartQuiz() {
+            // Reset state
+            userAnswers = new Array(processedQuestions.length).fill(null);
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            isQuizStarted = false;
+            isQuizFinished = false;
+            
+            // Reset UI
+            correctCountElement.textContent = '0';
+            incorrectCountElement.textContent = '0';
+            remainingCountElement.textContent = processedQuestions.length;
+            
+            // Hide result section
+            resultSection.classList.remove('show');
+            
+            // Reset timer
+            stopTimer();
+            timerElement.textContent = '00:00:00';
+            
+            // Reset start button
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-play"></i><span>بدء الامتحان</span>';
+            startBtn.style.opacity = '1';
+            startBtn.style.cursor = 'pointer';
+            
+            // Re-process questions with new shuffling
+            const reProcessedQuestions = questionsData.map(question => {
+                // Create array of options with their indices
+                const optionsWithIndices = question.options.map((option, index) => ({
+                    text: option,
+                    originalIndex: index
+                }));
+                
+                // Shuffle the options
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                
+                // Find new index of correct answer
+                const newCorrectIndex = shuffledOptions.findIndex(
+                    option => option.originalIndex === question.correctAnswer
+                );
+                
+                // Extract just the text for the shuffled options
+                const shuffledOptionTexts = shuffledOptions.map(option => option.text);
+                
+                return {
+                    id: question.id,
+                    question: question.question,
+                    options: shuffledOptionTexts,
+                    correctAnswer: newCorrectIndex,
+                    originalCorrectAnswer: question.correctAnswer
+                };
+            });
+            
+            // Update processedQuestions
+            processedQuestions.length = 0;
+            processedQuestions.push(...reProcessedQuestions);
+            
+            // Re-render all questions
+            renderAllQuestions();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startQuiz);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        // Initialize Quiz
+        function initQuiz() {
+            renderAllQuestions();
+            remainingCountElement.textContent = processedQuestions.length;
+        }
+
+        // Start the quiz when page loads
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
